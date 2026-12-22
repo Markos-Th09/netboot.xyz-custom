@@ -1,4 +1,3 @@
-
 #!ipxe
 
 # Proxmox VE - x86_64 / amd64
@@ -14,18 +13,17 @@ clear params
 set os Proxmox VE
 set os_arch amd64
 
-set kernel_url ${live_endpoint}/proxmox/9.2-1/
-
-set proxmox_version 9.2-1
+set kernel_url ${live_endpoint}/asset-mirror/releases/download/9.3-1-4bbcc809/
+set proxmox_version 9.3-1
 
 set vga_params vga=791 video=vesafb:ywrap,mtrr
 
 menu Proxmox VE - amd64
 
-item pve-normal Proxmox VE 9.2-1 (Normal)
-item pve-text   Proxmox VE 9.2-1 (Text)
-item pve-debug  Proxmox VE 9.2-1 (Debug)
-item pve-large  Proxmox VE 9.2-1 (Experimental RAM)
+item pve-normal Proxmox VE 9.3-1 (Normal)
+item pve-text   Proxmox VE 9.3-1 (Text)
+item pve-debug  Proxmox VE 9.3-1 (Debug)
+item pve-large  Proxmox VE 9.3-1 (Experimental RAM)
 
 choose proxmox_choice || goto proxmox_exit
 goto ${proxmox_choice}
@@ -48,7 +46,6 @@ set params splash=verbose proxdebug
 set custom_ramdisk_size 25165824
 goto boot-pve
 
-
 :boot-pve
 
 imgfree
@@ -63,7 +60,6 @@ initrd ${kernel_url}initrd
 initrd ${kernel_url}proxmox.iso /proxmox.iso
 
 boot
-
 
 :proxmox_exit
 clear menu
